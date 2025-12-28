@@ -1,0 +1,84 @@
+# Database - MS SQL Server - for stable Storage
+apiVersion: v1
+kind: Service
+# This is for internal only cluster IP Service for the MS SQL Server
+metadata:
+  name: pharca-db
+  namespace: pharca
+  labels:
+    app: pharca
+    component: db
+spec:
+  type: ClusterIP
+  selector:
+    app: pharca
+    component: db
+  ports:
+  # I use the MS sql server so I use the standard SQL Server port which is the 1433 
+  # Clients can connect via database name and the port (pharca-db:1433)
+    - name: mssql
+      port: 1433
+      targetPort: 1433
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: pharca-db
+  namespace: pharca
+  labels:
+    app: pharca
+    component: db
+spec:
+  serviceName: pharca-db
+  replicas: 1 # Get one database pod,the pod uses the persistent volume created from volumeClaimTemplates, so the data survives any restarts
+  selector:
+    matchLabels:
+      app: pharca
+      component: db
+  template:
+    metadata:
+      labels:
+        app: pharca
+        component: db
+    spec:
+      terminationGracePeriodSeconds: 45 # the app has 45 secods to finish current work, close database files, flush buffers,exit. If it is still running after 45 seconds, Kubernetes sends a SIGKILL (forced stop)
+      containers:
+        - name: mssql
+          image: mcr.microsoft.com/mssql/server:2022-latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 1433
+              name: mssql
+          env:
+            - name: ACCEPT_EULA
+              value: "Y"
+            - name: MSSQL_SA_PASSWORD # sets the environment variable MSSQL_SA_PASSWORD inside the SQL Server container
+              valueFrom:
+                secretKeyRef:
+                  name: pharca-db-secret
+                  key: SA_PASSWORD # add the value stored under key SA_PASSWORD in secrets.yaml
+          volumeMounts:
+            - name: mssql-data
+              mountPath: /var/opt/mssql # This is where SQL Server stores its data files
+          readinessProbe:
+            tcpSocket:
+              port: 1433
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 1433
+            initialDelaySeconds: 60
+            periodSeconds: 20
+  volumeClaimTemplates:
+  # PVC template. this makes DB storage permant across pod restarts
+    - metadata:
+        name: mssql-data
+        labels:
+          app: pharca
+          component: db
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 2Gi # Kubernetes allocate a volume of at least 2.14 GB storage

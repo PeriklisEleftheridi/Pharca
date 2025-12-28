@@ -1,0 +1,99 @@
+# Backend microservice for Details API
+apiVersion: v1
+kind: Service
+# ClusterIP Service for pharca-details, other pods call it via DNS with name pharca-details
+metadata:
+  name: pharca-details
+  namespace: pharca
+  labels:
+    app: pharca
+    component: pharca-details
+spec:
+  type: ClusterIP
+  selector:
+    app: pharca
+    component: pharca-details
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+# Deployment for pharca-sales, this is the unit for scale horizontally
+metadata:
+  name: pharca-details
+  namespace: pharca
+  labels:
+    app: pharca
+    component: pharca-details
+spec:
+  replicas: 3 # Set to 3 in order to be created 3 (3 is safe for the production typically) pods and are running instances in parallel
+  selector:
+    matchLabels:
+      app: pharca
+      component: pharca-details
+  template:
+    metadata:
+      labels:
+        app: pharca
+        component: pharca-details
+    spec:
+      containers:
+        - name: pharca-details
+          image: docker.io/perikliselef/pharca-details-service:v3.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          envFrom:
+            - configMapRef:
+                name: pharca-app-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pharca-db-secret
+                  key: SA_PASSWORD # Get the secret password 
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: pharca-app-config
+                  key: DB_HOST
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: pharca-app-config
+                  key: DB_PORT
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: pharca-app-config
+                  key: DB_NAME
+            - name: DB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: pharca-app-config
+                  key: DB_USER                          
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources: # tell to Kubernetes how much CPU and RAM the Pod needs and the maximum it is allowed to use
+            requests:
+             cpu: "500m" # Use 0.5 CPU Cores (500 millicores)
+             memory: "512Mi" # Use 0.5 GB of Memory
+            limits:
+              cpu: "900m" # Use maximun 0.9 CPU Cores (900 millicores)
+              memory: "1025Mi" # Use maximun 1 GB of Memory
+

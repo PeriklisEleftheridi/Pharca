@@ -1,0 +1,15 @@
+# ConfigMap this is to configurate the application contains environment variables shared by microservices
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pharca-app-config
+  namespace: pharca
+  labels:
+    app: pharca
+    component: config
+data:
+# These are the environment variables in the Pods. DB host, port, database name and database username
+  DB_HOST: "pharca-db"
+  DB_PORT: "1433"
+  DB_NAME: "PharCa"
+  DB_USER: "sa"

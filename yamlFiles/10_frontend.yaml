@@ -1,0 +1,82 @@
+# Frontend Web UI and for External Access
+apiVersion: v1
+kind: Service
+# Service that exposes the Web UI
+metadata:
+  name: pharca-frontend # name used by Kubernetes internal and as a reference in kubectl
+  namespace: pharca
+  labels:
+    app: pharca
+    component: frontend
+spec:
+  type: NodePort
+  # NodePort exposes the service on the node (http://localhost:30080)
+  selector:
+    app: pharca
+    component: frontend
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+      nodePort: 30080
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+# Frontend Deployment for web 
+metadata:
+  name: pharca-frontend
+  namespace: pharca
+  labels:
+    app: pharca
+    component: frontend
+spec:
+  replicas: 3 # Set to 3 in order to be created 3 (3 is safe for the production typically) pods and are running instances in parallel
+  selector:
+    matchLabels:
+      app: pharca
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: pharca
+        component: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: docker.io/perikliselef/pharca-frontend:v3.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+              name: http
+          env: # These names must exist as Services in the same namespace -pharca
+            - name: PORT
+              value: "3000"
+            - name: SEARCH_API_URL
+              value: "http://pharca-search:8080"
+            - name: DETAILS_API_URL
+              value: "http://pharca-details:8080"
+            - name: SALES_API_URL
+              value: "http://pharca-sales:8080"
+            - name: INVENTORY_API_URL
+              value: "http://pharca-inventory:8080"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe: #determines if the app is alive and not stuck, If this fails repeatedly, Kubernetes restarts the container
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:  # tell to Kubernetes how much CPU and RAM the Pod needs and the maximum it is allowed to use
+            requests:
+              cpu: "500m" # Use 0.5 CPU Cores (500 millicores)
+              memory: "512Mi" # Use 0.5 GB of Memory
+            limits:
+              cpu: "900m" # Use maximun 0.9 CPU Cores (900 millicores)
+              memory: "1025Mi" # Use maximun 1 GB of Memory

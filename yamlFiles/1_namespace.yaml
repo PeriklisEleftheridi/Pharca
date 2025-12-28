@@ -1,0 +1,8 @@
+# Namespace, Creates an isolated namespace called pharca so all resources stay grouped
+apiVersion: v1
+kind: Namespace
+# Namespace groups all resources under one logical name
+metadata:
+  name: pharca
+  labels:
+    app.kubernetes.io/name: pharca

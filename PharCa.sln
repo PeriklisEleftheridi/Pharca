@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31912.275
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PharCa.Data", "microservices\PharCa.Data\PharCa.Data.csproj", "{794B31EA-4547-4329-B8BF-E80623E6CE90}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PharCa.SearchService", "microservices\PharCa.SearchService\PharCa.SearchService.csproj", "{8325C63A-3D6F-45CB-B174-B16CD4DDF2D6}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PharCa.DetailsService", "microservices\PharCa.DetailsService\PharCa.DetailsService.csproj", "{96C15BB4-1E15-48F7-82F4-1027AA9328CE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PharCa.SalesService", "microservices\PharCa.SalesService\PharCa.SalesService.csproj", "{1D237892-9726-4364-A5A2-E9CF1C2F7EF8}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PharCa.InventoryService", "microservices\PharCa.InventoryService\PharCa.InventoryService.csproj", "{17A7EF0C-9092-4A11-924C-616297D0D3E5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{794B31EA-4547-4329-B8BF-E80623E6CE90}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{794B31EA-4547-4329-B8BF-E80623E6CE90}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{794B31EA-4547-4329-B8BF-E80623E6CE90}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{794B31EA-4547-4329-B8BF-E80623E6CE90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8325C63A-3D6F-45CB-B174-B16CD4DDF2D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8325C63A-3D6F-45CB-B174-B16CD4DDF2D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8325C63A-3D6F-45CB-B174-B16CD4DDF2D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8325C63A-3D6F-45CB-B174-B16CD4DDF2D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{96C15BB4-1E15-48F7-82F4-1027AA9328CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{96C15BB4-1E15-48F7-82F4-1027AA9328CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{96C15BB4-1E15-48F7-82F4-1027AA9328CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{96C15BB4-1E15-48F7-82F4-1027AA9328CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D237892-9726-4364-A5A2-E9CF1C2F7EF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D237892-9726-4364-A5A2-E9CF1C2F7EF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D237892-9726-4364-A5A2-E9CF1C2F7EF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D237892-9726-4364-A5A2-E9CF1C2F7EF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{17A7EF0C-9092-4A11-924C-616297D0D3E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{17A7EF0C-9092-4A11-924C-616297D0D3E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{17A7EF0C-9092-4A11-924C-616297D0D3E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{17A7EF0C-9092-4A11-924C-616297D0D3E5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5669135D-5504-4883-8651-1C297815B056}
+	EndGlobalSection
+EndGlobal

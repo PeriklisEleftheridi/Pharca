@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PharCa - Inventory Update</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>PharCa</h1>
+    <nav>
+      <a href="/">Search - Details - Sell</a>
+      <a href="/inventory">Inventory Update</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Inventory Search</h2>
+      <p class="muted">Brand Name and Quantity.</p>
+      <div class="row">
+        <input id="q" type="text" placeholder="example: Depon or Pain or Paracetamol" />
+        <button id="btnSearch">Search</button>
+      </div>
+      <div id="status" class="muted"></div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <script src="/static/inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PharCa - Search - Sell</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>PharCa</h1>
+    <nav>
+      <a href="/">Search - Details - Sell</a>
+      <a href="/inventory">Inventory Update</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Search</h2>
+      <p class="muted"> Write Brand or Category  or Ingredient.</p>
+      <div class="row">
+        <input id="q" type="text" placeholder="example: Depon or Pain or Paracetamol" />
+        <button id="btnSearch">Search</button>
+      </div>
+      <div id="status" class="muted"></div>
+      <div id="results"></div>
+    </section>
+
+    <section class="card">
+      <h2>Information</h2>
+      <div id="details" class="muted">Select one Medication for more details</div>
+    </section>
+
+    <section class="card">
+      <h2>Sell</h2>
+      <p class="muted">Sell or Remove Madication</p>
+      <div class="row">
+        <input id="sellQty" type="number" min="1" step="1" placeholder="Quantity" />
+        <button id="btnSell" disabled>Sell</button>
+      </div>
+      <div id="sellStatus" class="muted"></div>
+    </section>
+
+    </main>
+
+  <script src="/static/index.js"></script>
+</body>
+</html>
